@@ -1,0 +1,42 @@
+/* =========================================================
+   PetJoy: booking grooming (formulir dan riwayat booking)
+   ========================================================= */
+
+.opsi-layanan { align-items: flex-start; }
+.opsi-layanan input { flex: none; margin-top: .2rem; }
+.opsi-layanan span { display: grid; gap: .15rem; }
+.opsi-layanan small { font-weight: 400; color: var(--tinta-70); }
+.opsi-layanan:has(input:checked) small { color: var(--tinta); }
+
+/* alur status di kotak kuning */
+.alur { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.alur li { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; }
+.ringkasan .status-menunggu { background: var(--putih); }
+
+/* ---------- Riwayat booking ---------- */
+.booking-daftar { display: grid; gap: 1.25rem; }
+.booking-kartu {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 1.5rem; align-items: start;
+    padding: 1.25rem 1.5rem;
+    background: var(--putih);
+    border: 2.5px solid var(--tinta);
+    border-radius: 22px;
+    box-shadow: 0 5px 0 var(--tinta);
+}
+.booking-hewan { font: 400 1.4rem/1.1 var(--font-display); }
+.booking-meta { margin-top: .3rem; color: var(--tinta-70); }
+.booking-waktu { margin-top: .7rem; font-weight: 700; }
+.booking-catatan { margin-top: .6rem; font-size: .95rem; color: var(--tinta-70); }
+.booking-aksi { display: grid; gap: .75rem; justify-items: end; }
+
+@media (max-width: 560px) {
+    .booking-kartu { grid-template-columns: 1fr; }
+    .booking-aksi { grid-auto-flow: column; justify-content: space-between; justify-items: start; align-items: center; }
+}
+
+/* ---------- Harga layanan di formulir booking ---------- */
+.opsi-layanan .harga-opsi {
+    margin-left: auto; padding-left: 1rem;
+    font: 400 1.15rem/1.2 var(--font-display);
+    white-space: nowrap;
+}

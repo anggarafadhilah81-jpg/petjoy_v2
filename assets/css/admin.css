@@ -1,0 +1,109 @@
+/* =========================================================
+   PetJoy: dashboard admin (ringkasan, tabel, dan formulir admin)
+   ========================================================= */
+
+/* ---------- Kartu statistik ---------- */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+.stat {
+    display: grid; gap: .45rem; align-content: start;
+    padding: 1.25rem 1.4rem;
+    background: var(--putih);
+    border: 2.5px solid var(--tinta);
+    border-radius: 22px;
+    box-shadow: 0 5px 0 var(--tinta);
+}
+.stat.kuning { background: var(--joy); }
+.stat.gelap { background: var(--tinta); color: var(--putih); box-shadow: 0 5px 0 var(--jeruk); }
+.stat-label { font-weight: 700; font-size: .95rem; }
+.stat-angka { font: 400 2.5rem/1 var(--font-display); }
+.stat-angka.kecil { font-size: 1.85rem; }
+.stat.gelap .stat-angka { color: var(--joy); }
+.stat a { font-weight: 700; font-size: .92rem; text-underline-offset: 4px; }
+.stat-ket { font-size: .88rem; color: rgba(255, 255, 255, .8); }
+
+/* ---------- Panel ringkas ---------- */
+.dua-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+.panel {
+    padding: 1.5rem;
+    background: var(--putih);
+    border: 2.5px solid var(--tinta);
+    border-radius: 22px;
+    box-shadow: 0 5px 0 var(--tinta);
+}
+.panel-kepala { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+.panel-kepala h2 { font-size: 1.5rem; }
+.panel-kosong { color: var(--tinta-70); }
+.daftar-ringkas { display: grid; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.daftar-ringkas a {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: .7rem .6rem;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: background .15s;
+}
+.daftar-ringkas a:hover { background: var(--langit); }
+.daftar-ringkas strong, .daftar-ringkas small { display: block; }
+.daftar-ringkas small { color: var(--tinta-70); }
+.kanan-ringkas { display: grid; gap: .25rem; justify-items: end; text-align: right; }
+
+/* ---------- Tabel ---------- */
+.bar-alat { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.75rem; }
+.bar-alat .cari { flex: 1 1 420px; }
+
+.tabel-bungkus {
+    overflow-x: auto;
+    background: var(--putih);
+    border: 2.5px solid var(--tinta);
+    border-radius: 22px;
+    box-shadow: 0 5px 0 var(--tinta);
+}
+.tabel { width: 100%; min-width: 640px; border-collapse: collapse; }
+.tabel th, .tabel td { padding: .85rem 1rem; text-align: left; vertical-align: middle; border-bottom: 2px solid rgba(22, 36, 61, .12); }
+.tabel th { font: 700 .88rem/1.2 var(--font-body); color: var(--tinta-70); background: var(--langit); border-bottom: 2.5px solid var(--tinta); }
+.tabel tr:last-child td { border-bottom: 0; }
+.tabel .kanan { text-align: right; }
+.tabel-foto {
+    display: block; flex: none; width: 56px; height: 56px; overflow: hidden;
+    background: var(--joy);
+    border: 2.5px solid var(--tinta);
+    border-radius: 12px;
+}
+.tabel-foto img { width: 100%; height: 100%; object-fit: cover; }
+.tabel-nama { font-weight: 700; }
+.tabel-sub { font-size: .88rem; color: var(--tinta-70); }
+.aksi-baris { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .6rem; }
+
+/* ---------- Formulir admin ---------- */
+.form-lebar { max-width: 760px; }
+.pratinjau { display: flex; align-items: center; gap: 1rem; }
+.pratinjau .tabel-foto { width: 88px; height: 88px; }
+.centang { display: flex; align-items: center; gap: .6rem; font-weight: 500; }
+.centang input { width: 18px; height: 18px; accent-color: var(--tinta); }
+input[type="file"].input { padding: .6rem .8rem; }
+.aksi-form { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+@media (max-width: 900px) {
+    .dua-panel { grid-template-columns: 1fr; }
+}
+
+/* ---------- Ubah status di tabel ---------- */
+.form-status { display: flex; align-items: center; gap: .5rem; }
+.form-status .input { width: auto; padding: .4rem .7rem; font-size: .92rem; border-radius: 10px; }
+.tabel .no-wrap { white-space: nowrap; }
+.tabel .lebar { min-width: 820px; }
+.tabel-nama a { text-decoration: none; }
+.tabel-nama a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.filter-status { margin-bottom: 2rem; }
+
+/* ---------- Kategori ---------- */
+.tabel.sempit { min-width: 0; }
+.form-samping { position: sticky; top: 100px; align-self: start; }
+.form-samping h2 { font-size: 1.6rem; }
+
+@media (max-width: 900px) {
+    .form-samping { position: static; }
+}
+
+/* ---------- Kolom pembayaran booking ---------- */
+.sel-bayar { display: grid; gap: .4rem; justify-items: start; }
+.tabel.lebar { min-width: 980px; }
